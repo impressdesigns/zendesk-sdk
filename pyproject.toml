@@ -12,7 +12,7 @@ dependencies = ["pydantic>=2.14.1", "niquests>=3.21.2"]
 
 [project.urls]
 repository = "https://github.com/impressdesigns/zendesk-sdk/"
-documentation = "https://impressdesigns.dev/zendesk-sdk/"
+documentation = "https://impressdesigns.github.io/zendesk-sdk/"
 
 [build-system]
 requires = ["uv_build"]
