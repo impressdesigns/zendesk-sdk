@@ -35,7 +35,7 @@ jobs:
           version: "latest-known"
 
       - name: Build Python 🐍 package 📦
-        # PyPA build and the uv_build backend come from uv.lock's release group.
+        # PyPA build and the flit_core backend come from uv.lock's release group.
         run: uv run --locked --only-group release pyproject-build --no-isolation
 
   publish-to-pypi:
@@ -65,7 +65,7 @@ jobs:
           version: "latest-known"
 
       - name: Build Python 🐍 package 📦
-        # PyPA build and the uv_build backend come from uv.lock's release group.
+        # PyPA build and the flit_core backend come from uv.lock's release group.
         run: uv run --locked --only-group release pyproject-build --no-isolation
 
       - name: Publish distribution 📦 to PyPI
