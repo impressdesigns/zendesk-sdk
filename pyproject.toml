@@ -6,7 +6,8 @@ authors = [
     { name = "Bradley Reynolds", email = "bradley.reynolds@impressdesigns.com" },
 ]
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = ["pydantic>=2.14.1", "niquests>=3.21.2"]
 
@@ -15,8 +16,11 @@ repository = "https://github.com/impressdesigns/zendesk-sdk/"
 documentation = "https://impressdesigns.github.io/zendesk-sdk/"
 
 [build-system]
-requires = ["uv_build"]
-build-backend = "uv_build"
+requires = ["flit_core>=4.2,<5"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "zendesk_sdk"
 
 [dependency-groups]
 dev = [
@@ -36,6 +40,11 @@ docs = [
     "sphinx-autoapi>=3.8.1",
     "releases>=2.1.1",
 ]
+release = [
+    # PyPA build and the build backend, run without isolation by the publish workflow
+    "build>=1.6.1",
+    "flit-core>=4.2.0",
+]
 tests = [
     "coverage>=7.16.2",
     "pytest>=9.1.1",
@@ -54,9 +63,6 @@ environments = [
 # intermediates (October 2026).
 # virtualenv 21.14.9 fixes GHSA-c978-59m8-c77v, GHSA-43mp-35q3-x3fq and GHSA-cw65-gx24-rc82 (October 2026).
 constraint-dependencies = ["certifi>=2026.10.19", "virtualenv>=21.14.9"]
-
-[tool.uv.build-backend]
-module-name = "zendesk_sdk"
 
 [tool.ruff]
 line-length = 120

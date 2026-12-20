@@ -35,7 +35,8 @@ jobs:
           version: "latest-known"
 
       - name: Build Python 🐍 package 📦
-        run: uvx --from build pyproject-build --installer uv
+        # PyPA build and the flit_core backend come from uv.lock's release group.
+        run: uv run --locked --only-group release pyproject-build --no-isolation
 
   publish-to-pypi:
     name: Publish Python 🐍 distribution 📦 to PyPI
@@ -64,7 +65,8 @@ jobs:
           version: "latest-known"
 
       - name: Build Python 🐍 package 📦
-        run: uvx --from build pyproject-build --installer uv
+        # PyPA build and the flit_core backend come from uv.lock's release group.
+        run: uv run --locked --only-group release pyproject-build --no-isolation
 
       - name: Publish distribution 📦 to PyPI
         uses: pypa/gh-action-pypi-publish@v1.14.3

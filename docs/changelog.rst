@@ -1,6 +1,8 @@
 Changelog
 =========
 
+- :support:`-` Build with ``flit_core``, the PyPA build backend, instead of ``uv_build``, so the sdist and wheel carry the ``LICENSE`` file
+
 - :release:`2.5.0 <26th November 2026>`
 - :feature:`82` ``get_ticket_audits`` yields a ticket's audits (``TicketAudit``): who made each update, when, and the events it made, a field's old and new value among them, and Zendesk's ``metadata`` for the update as sent. ``get_ticket_audits_page`` returns one page for callers that page themselves. Audits need the global ``read`` scope.
 - :feature:`82` ``TicketComment`` carries ``html_body``, the comment as Zendesk formatted it.
