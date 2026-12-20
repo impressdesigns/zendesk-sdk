@@ -42,7 +42,7 @@ exclude_patterns: list[str] = ["_build", "Thumbs.db", ".DS_Store"]
 html_theme: str = "furo"
 
 releases_github_path = REPO_LINK.removeprefix("https://github.com/")
-releases_release_uri = f"{REPO_LINK}/releases/tag/v%s"
+releases_release_uri = f"{REPO_LINK}/releases/tag/%s"
 
 
 def linkcode_resolve(domain: str, info: dict) -> str | None:
